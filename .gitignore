@@ -28,3 +28,6 @@ dist-ssr
 
 # ChatGPT logs
 ChatGPT对话记录.md
+
+# Deploy script (contains credentials)
+deploy-gitee.sh
