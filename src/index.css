@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  background-color: #FAF7F2;
+  color: #5C4A3A;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-up {
+  animation: slideUp 0.35s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== 全局布局工具类 ===== */
+.page-container {
+  @apply max-w-3xl mx-auto px-5;
+}
+
+.section-heading {
+  @apply text-2xl md:text-3xl font-bold text-dark-brown text-center;
+}
+
+.section-subheading {
+  @apply text-base md:text-lg text-mid-brown text-center max-w-lg mx-auto leading-relaxed;
+}
+
+.rich-text {
+  @apply text-mid-brown leading-relaxed;
+}
+
+.rich-text p {
+  @apply mb-4;
+}
+
+.rich-text h2 {
+  @apply text-xl font-semibold text-dark-brown mt-8 mb-4;
+}
+
+.rich-text h3 {
+  @apply text-lg font-semibold text-dark-brown mt-6 mb-3;
+}
+
+.rich-text ul {
+  @apply list-disc pl-5 mb-4 space-y-1.5;
+}
+
+.rich-text li {
+  @apply text-mid-brown leading-relaxed;
+}
+
+/* ===== 滚动条美化（Webkit） ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C4B5A5;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9C8B7A;
+}

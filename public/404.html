@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="refresh" content="0;url=/" />
+  <title>页面跳转中... | LAPS</title>
+  <script>
+    var hash = window.location.hash || '';
+    var search = window.location.search || '';
+    var path = hash || search || '';
+    window.location.replace('/' + path);
+  </script>
+  <style>
+    body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: #FAF7F2; color: #5C4A3A; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+    p { font-size: 18px; }
+  </style>
+</head>
+<body>
+  <p>页面跳转中...</p>
+</body>
+</html>
