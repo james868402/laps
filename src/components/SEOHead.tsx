@@ -9,7 +9,7 @@ interface Props {
 }
 
 export default function SEOHead({ title, description, ogImage, jsonLd, canonicalPath }: Props) {
-  const siteUrl = 'https://laps-test.com';
+  const siteUrl = 'https://lapstest.top';
   const imageUrl = ogImage ? `${siteUrl}${ogImage}` : `${siteUrl}/images/og-default.png`;
 
   return (

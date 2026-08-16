@@ -1,26 +1,17 @@
 #!/bin/bash
 # =============================================
-# LAPS 测试站点部署脚本 - 腾讯云 COS
+# LAPS 一键部署脚本 - 腾讯云静态网站托管
+# 用法: bash deploy.sh
 # =============================================
-#
-# 前置条件：
-# 1. 安装 COSCLI: pip install coscmd
-# 2. 配置 COS: coscmd config -a <SecretId> -s <SecretKey> -b <BucketName> -r <Region>
-#
-# 使用方法：
-#   chmod +x deploy.sh
-#   ./deploy.sh
-# =============================================
-
 set -e
 
-echo "📦 构建项目..."
+TCB_ENV="todo-d8g0fwfbcd6bd0d8b"
+
+echo "[1/2] 构建项目..."
 npm run build
 
-echo "🚀 上传到腾讯云 COS..."
-coscmd upload -r dist/ / --delete
+echo "[2/2] 部署到腾讯云静态托管..."
+cd dist && tcb hosting deploy . -e "$TCB_ENV"
 
-echo "✅ 部署完成！"
-echo "访问地址: https://<your-bucket>.cos.<region>.myqcloud.com/"
 echo ""
-echo "💡 提示：如需配置 CDN 加速，请在腾讯云控制台开启 CDN 并配置回源。"
+echo "部署完成: https://${TCB_ENV}-1435762902.tcloudbaseapp.com/"

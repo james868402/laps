@@ -15,7 +15,7 @@ const ResultCard = forwardRef<HTMLDivElement, Props>(({ personality }, ref) => {
       {/* 人格图片 */}
       <div className="bg-card-bg flex justify-center py-8 px-4">
         <img
-          src={`/images/${personality.imageFile}`}
+          src={`./images/${personality.imageFile}`}
           alt={personality.nickname}
           className="w-48 h-48 object-contain"
         />

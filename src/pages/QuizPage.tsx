@@ -31,9 +31,9 @@ export default function QuizPage() {
   // Navigate to result when finished
   useEffect(() => {
     if (state.status === 'finished' && state.result) {
-      navigate(`/result/${state.result}`, { replace: true });
+      navigate(`/result/${state.result.code}`, { replace: true });
     }
-  }, [state.status, state.result]);
+  }, [state.status, state.result?.code]);
 
   const currentQuestion = questions[state.currentIndex];
 
@@ -46,18 +46,17 @@ export default function QuizPage() {
   }
 
   const currentAnswer = state.answers[currentQuestion.id];
-  const hasAnswered = !!currentAnswer;
+  const hasAnswered = currentAnswer !== undefined;
   const isLastQuestion = state.currentIndex >= questions.length - 1;
   const questionCount = questions.length;
 
-  function handleAnswer(value: string) {
+  function handleAnswer(value: number) {
     answerQuestion(currentQuestion.id, value);
   }
 
   function handleNext() {
     if (isLastQuestion) {
       finishQuiz();
-      // Navigation handled by useEffect when status becomes 'finished'
     } else {
       goToNext();
     }
@@ -74,7 +73,7 @@ export default function QuizPage() {
           <QuestionCard
             key={currentQuestion.id}
             question={currentQuestion}
-            selectedValue={currentAnswer}
+            selectedIndex={currentAnswer}
             onAnswer={handleAnswer}
           />
         </div>

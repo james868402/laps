@@ -41,7 +41,7 @@ export default function HomePage() {
         <div className="max-w-4xl mx-auto px-5 pt-16 pb-16 md:pt-24 md:pb-20 text-center">
           {/* Logo */}
           <div className="flex justify-center mb-6 fade-in">
-            <img src="/logo.png" alt="LAPS" className="w-16 h-16 md:w-20 md:h-20" />
+            <img src="./logo.png" alt="LAPS" className="w-16 h-16 md:w-20 md:h-20" />
           </div>
 
           <h1 className="text-3xl md:text-5xl font-extrabold text-dark-brown mb-4 leading-tight fade-in">
@@ -84,7 +84,7 @@ export default function HomePage() {
           </div>
 
           <p className="text-xs text-muted mt-5 fade-in">
-            20道选择题 · 约3分钟完成 · 结果永久有效
+            24道选择题 · 约5分钟完成 · 结果永久有效
           </p>
         </div>
       </section>
@@ -93,7 +93,7 @@ export default function HomePage() {
       <section className="max-w-3xl mx-auto px-5 py-12 md:py-16">
         <div className="flex flex-col md:flex-row items-center gap-8">
           <div className="flex-shrink-0 hidden md:block">
-            <img src="/logo.png" alt="LAPS" className="w-28 h-28 opacity-80" />
+            <img src="./logo.png" alt="LAPS" className="w-28 h-28 opacity-80" />
           </div>
           <div>
             <h2 className="text-2xl md:text-3xl font-bold text-dark-brown mb-3">
@@ -140,14 +140,13 @@ export default function HomePage() {
         </p>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
           {featuredPersonalities.map(p => (
-            <Link
+            <div
               key={p.code}
-              to={`/result/${p.code}`}
               className="group block bg-card-bg rounded-xl border border-warm-brown overflow-hidden transition-all duration-300 hover:shadow-md hover:border-forest hover:-translate-y-1"
             >
               <div className="bg-cream flex justify-center py-3">
                 <img
-                  src={`/images/${p.imageFile}`}
+                  src={`./images/${p.imageFile}`}
                   alt={p.nickname}
                   loading="lazy"
                   className="w-20 h-20 object-contain transition-transform duration-300 group-hover:scale-110"
@@ -157,7 +156,7 @@ export default function HomePage() {
                 <p className="text-sm font-bold text-dark-brown">{p.nickname}</p>
                 <p className="text-xs text-muted mt-0.5">{p.oneLiner}</p>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
         <div className="text-center">

@@ -8,7 +8,7 @@ export default function Footer() {
           {/* About */}
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <img src="/logo.png" alt="LAPS" className="w-6 h-6 brightness-0 invert" />
+              <img src="./logo.png" alt="LAPS" className="w-6 h-6 brightness-0 invert" />
               <span className="text-cream font-bold text-lg tracking-wide">LAPS</span>
             </div>
             <p className="text-sm leading-relaxed opacity-70">

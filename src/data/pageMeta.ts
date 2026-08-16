@@ -4,7 +4,7 @@ export const pageMeta: Record<string, SitePageMeta> = {
   home: {
     title: 'LAPS 现代生活适应模式测试 | 测测你是哪种城市动物人格',
     description:
-      '一个面向现代青年的非临床人格分类框架。从承载方式、安全锚点、启动节奏、压力策略四个维度，定义16种城市动物人格类型。3分钟快速测试，了解你的适应模式。',
+      '一个面向现代青年的非临床人格分类框架。从承载方式、安全锚点、启动节奏、压力策略四个维度，定义16种城市动物人格类型。5分钟快速测试，了解你的适应模式。',
   },
   about: {
     title: '关于LAPS | 了解四维人格分类框架',
@@ -24,7 +24,7 @@ export const pageMeta: Record<string, SitePageMeta> = {
   test: {
     title: '开始测试 | LAPS 现代生活适应模式测试',
     description:
-      '20道选择题，约3分钟完成。从四个维度评估你的现代生活适应模式，发现你的城市动物人格类型。',
+      '24道选择题，约5分钟完成。从四个维度评估你的现代生活适应模式，发现你的城市动物人格类型。',
   },
   privacy: {
     title: '隐私政策 | LAPS',

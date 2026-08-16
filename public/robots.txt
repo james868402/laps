@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Sitemap: https://laps-test.com/sitemap.xml
+Sitemap: https://lapstest.top/sitemap.xml
 
 User-agent: Baiduspider
 Allow: /

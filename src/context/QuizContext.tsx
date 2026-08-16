@@ -1,9 +1,10 @@
 import { createContext, useContext, useReducer, useEffect, type ReactNode } from 'react';
-import type { QuizState, QuizAction } from '../types';
+import type { QuizState, QuizAction, ScoringResult } from '../types';
 import { calculateResult } from '../utils/scoring';
 import { selectQuestions } from '../utils/questionSelector';
 
-const STORAGE_KEY = 'laps_quiz_state';
+const STORAGE_KEY = 'laps_quiz_state_v2';
+const SCORES_STORAGE_KEY = 'laps_quiz_scores';
 
 const initialState: QuizState = {
   currentIndex: 0,
@@ -25,34 +26,14 @@ function quizReducer(state: QuizState, action: QuizAction): QuizState {
       };
     case 'ANSWER_QUESTION': {
       const newAnswers = { ...state.answers, [action.questionId]: action.value };
-      return {
-        ...state,
-        answers: newAnswers,
-      };
+      return { ...state, answers: newAnswers };
     }
     case 'GO_TO_QUESTION':
-      return {
-        ...state,
-        currentIndex: action.index,
-      };
-    case 'FINISH_QUIZ':
-      return {
-        ...state,
-        result: action.result,
-        status: 'finished',
-      };
+      return { ...state, currentIndex: action.index };
     case 'SET_RESULT':
-      return {
-        ...state,
-        result: action.result,
-        status: 'finished',
-      };
+      return { ...state, result: action.result, status: 'finished' };
     case 'RESTORE_PROGRESS':
-      return {
-        ...state,
-        ...action.state,
-        status: 'in-progress',
-      };
+      return { ...state, ...action.state, status: 'in-progress' };
     case 'RESET_QUIZ':
       return { ...initialState };
     default:
@@ -63,13 +44,14 @@ function quizReducer(state: QuizState, action: QuizAction): QuizState {
 interface QuizContextValue {
   state: QuizState;
   startQuiz: () => void;
-  answerQuestion: (questionId: number, value: string) => void;
+  answerQuestion: (questionId: number, value: number) => void;
   goToPrev: () => void;
   goToNext: () => void;
-  finishQuiz: () => string;
+  finishQuiz: () => ScoringResult;
   resetQuiz: () => void;
   restoreProgress: () => boolean;
   hasUnfinished: () => boolean;
+  getStoredScores: () => ScoringResult | null;
 }
 
 const QuizContext = createContext<QuizContextValue | null>(null);
@@ -77,12 +59,8 @@ const QuizContext = createContext<QuizContextValue | null>(null);
 function loadFromStorage(): Partial<QuizState> | null {
   try {
     const data = localStorage.getItem(STORAGE_KEY);
-    if (data) {
-      return JSON.parse(data);
-    }
-  } catch {
-    // ignore parse errors
-  }
+    if (data) return JSON.parse(data);
+  } catch { /* ignore */ }
   return null;
 }
 
@@ -94,9 +72,20 @@ function saveToStorage(state: QuizState): void {
       selectedQuestionIds: state.selectedQuestionIds,
       status: state.status,
     }));
-  } catch {
-    // ignore storage errors
-  }
+  } catch { /* ignore */ }
+}
+
+function saveScoresToStorage(result: ScoringResult): void {
+  try {
+    localStorage.setItem(SCORES_STORAGE_KEY, JSON.stringify(result));
+  } catch { /* ignore */ }
+}
+
+function getStoredScores(): ScoringResult | null {
+  try {
+    const data = localStorage.getItem(SCORES_STORAGE_KEY);
+    return data ? JSON.parse(data) : null;
+  } catch { return null; }
 }
 
 export function QuizProvider({ children }: { children: ReactNode }) {
@@ -116,7 +105,7 @@ export function QuizProvider({ children }: { children: ReactNode }) {
     dispatch({ type: 'START_QUIZ', questionIds });
   }
 
-  function answerQuestion(questionId: number, value: string) {
+  function answerQuestion(questionId: number, value: number) {
     dispatch({ type: 'ANSWER_QUESTION', questionId, value });
   }
 
@@ -130,21 +119,22 @@ export function QuizProvider({ children }: { children: ReactNode }) {
     const questionCount = state.selectedQuestionIds.length;
     const nextIndex = state.currentIndex + 1;
     if (nextIndex >= questionCount) {
-      const result = calculateResult(state.answers);
-      dispatch({ type: 'FINISH_QUIZ', result });
+      finishQuiz();
     } else {
       dispatch({ type: 'GO_TO_QUESTION', index: nextIndex });
     }
   }
 
-  function finishQuiz(): string {
+  function finishQuiz(): ScoringResult {
     const result = calculateResult(state.answers);
     dispatch({ type: 'SET_RESULT', result });
+    saveScoresToStorage(result);
     return result;
   }
 
   function resetQuiz() {
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(SCORES_STORAGE_KEY);
     dispatch({ type: 'RESET_QUIZ' });
   }
 
@@ -165,7 +155,8 @@ export function QuizProvider({ children }: { children: ReactNode }) {
 
   return (
     <QuizContext.Provider value={{
-      state, startQuiz, answerQuestion, goToPrev, goToNext, finishQuiz, resetQuiz, restoreProgress, hasUnfinished,
+      state, startQuiz, answerQuestion, goToPrev, goToNext, finishQuiz,
+      resetQuiz, restoreProgress, hasUnfinished, getStoredScores,
     }}>
       {children}
     </QuizContext.Provider>
@@ -177,3 +168,5 @@ export function useQuiz(): QuizContextValue {
   if (!ctx) throw new Error('useQuiz must be used within QuizProvider');
   return ctx;
 }
+
+export { getStoredScores };

@@ -1,19 +1,26 @@
 import { useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { getPersonality, isValidCode } from '../data/personalityMap';
-import { useQuiz } from '../context/QuizContext';
+import { useQuiz, getStoredScores } from '../context/QuizContext';
 import { getDimensionLabel } from '../utils/scoring';
 import { getResultMeta, getResultJsonLD } from '../utils/seo';
+import type { ScoringResult } from '../types';
 import SEOHead from '../components/SEOHead';
 import Breadcrumb from '../components/Breadcrumb';
 import ResultCard from '../components/ResultCard';
 import ShareButton from '../components/ShareButton';
+import IntensityBar from '../components/IntensityBar';
 
 export default function ResultPage() {
   const { typeCode } = useParams<{ typeCode: string }>();
   const navigate = useNavigate();
-  const { resetQuiz } = useQuiz();
+  const { state, resetQuiz } = useQuiz();
   const resultCardRef = useRef<HTMLDivElement>(null);
+
+  const scoringResult: ScoringResult | null = state.result ?? getStoredScores();
+  // Use scoringResult's code for winner indicators when available (ensures intensity bars
+  // match the actual test session), fall back to URL param for direct/shared links.
+  const displayCode = scoringResult?.code ?? typeCode!;
 
   if (!typeCode || !isValidCode(typeCode)) {
     return (
@@ -32,6 +39,7 @@ export default function ResultPage() {
   const personality = getPersonality(typeCode)!;
   const meta = getResultMeta(personality);
   const jsonLd = getResultJsonLD(personality);
+  const code = displayCode;
 
   function handleRetry() {
     resetQuiz();
@@ -61,12 +69,59 @@ export default function ResultPage() {
         </div>
 
         {/* Dimension Labels */}
-        <div className="mb-6 slide-up">
+        <div className="mb-4 slide-up">
           <p className="text-sm text-muted text-center mb-2">你的四个维度结果</p>
           <p className="text-base text-dark-brown text-center font-medium leading-relaxed">
-            {getDimensionLabel(personality.code)}
+            {getDimensionLabel(code)}
           </p>
         </div>
+
+        {/* Intensity Bars */}
+        {scoringResult && (
+          <div className="mb-6 slide-up">
+            <h3 className="text-base font-semibold text-dark-brown text-center mb-4">
+              维度倾向强度
+            </h3>
+            <div className="space-y-3">
+              <IntensityBar
+                dimensionName="承载方式"
+                leftCode="S" leftLabel="省电型"
+                rightCode="D" rightLabel="驱动型"
+                leftScore={scoringResult.scores.Load.S}
+                rightScore={scoringResult.scores.Load.D}
+                intensity={scoringResult.intensities.Load}
+                winner={code[0] === 'S' ? 'left' : 'right'}
+              />
+              <IntensityBar
+                dimensionName="安全锚点"
+                leftCode="N" leftLabel="内巢型"
+                rightCode="F" rightLabel="外场型"
+                leftScore={scoringResult.scores.Anchor.N}
+                rightScore={scoringResult.scores.Anchor.F}
+                intensity={scoringResult.intensities.Anchor}
+                winner={code[1] === 'N' ? 'left' : 'right'}
+              />
+              <IntensityBar
+                dimensionName="启动节奏"
+                leftCode="G" leftLabel="缓启型"
+                rightCode="B" rightLabel="爆启型"
+                leftScore={scoringResult.scores.Pace.G}
+                rightScore={scoringResult.scores.Pace.B}
+                intensity={scoringResult.intensities.Pace}
+                winner={code[2] === 'G' ? 'left' : 'right'}
+              />
+              <IntensityBar
+                dimensionName="压力策略"
+                leftCode="W" leftLabel="撤离型"
+                rightCode="A" rightLabel="迎击型"
+                leftScore={scoringResult.scores.Strategy.W}
+                rightScore={scoringResult.scores.Strategy.A}
+                intensity={scoringResult.intensities.Strategy}
+                winner={code[3] === 'W' ? 'left' : 'right'}
+              />
+            </div>
+          </div>
+        )}
 
         {/* Personality Description */}
         <div className="bg-card-bg rounded-2xl border border-warm-brown p-6 mb-6 slide-up">

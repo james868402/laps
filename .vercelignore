@@ -1,0 +1,13 @@
+# 与部署源码无关的大文件与脚本，避免上传拖慢构建
+laps-deploy.zip
+images/
+docs/
+ChatGPT对话记录.md
+*.sh
+.cnb.yml
+.git/
+.gitignore
+
+# 构建产物与依赖（Vercel 会自行 install / build）
+node_modules
+dist

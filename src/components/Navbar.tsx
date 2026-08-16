@@ -23,7 +23,7 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto flex items-center justify-between px-5 h-16">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5 flex-shrink-0" onClick={() => setMenuOpen(false)}>
-          <img src="/logo.png" alt="LAPS" className="w-8 h-8" />
+          <img src="./logo.png" alt="LAPS" className="w-8 h-8" />
           <span className="text-lg font-bold text-dark-brown tracking-wide">LAPS</span>
         </Link>
 

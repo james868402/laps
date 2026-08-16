@@ -2,111 +2,111 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Homepage -->
   <url>
-    <loc>https://laps-test.com/</loc>
+    <loc>https://lapstest.top/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <!-- Main pages -->
   <url>
-    <loc>https://laps-test.com/#/about</loc>
+    <loc>https://lapstest.top/#/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://laps-test.com/#/faq</loc>
+    <loc>https://lapstest.top/#/faq</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://laps-test.com/#/gallery</loc>
+    <loc>https://lapstest.top/#/gallery</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://laps-test.com/#/test</loc>
+    <loc>https://lapstest.top/#/test</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <!-- 16 Result Pages -->
   <url>
-    <loc>https://laps-test.com/#/result/SNGW</loc>
+    <loc>https://lapstest.top/#/result/SNGW</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://laps-test.com/#/result/SNGA</loc>
+    <loc>https://lapstest.top/#/result/SNGA</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://laps-test.com/#/result/SNBW</loc>
+    <loc>https://lapstest.top/#/result/SNBW</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://laps-test.com/#/result/SNBA</loc>
+    <loc>https://lapstest.top/#/result/SNBA</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://laps-test.com/#/result/SFGW</loc>
+    <loc>https://lapstest.top/#/result/SFGW</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://laps-test.com/#/result/SFGA</loc>
+    <loc>https://lapstest.top/#/result/SFGA</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://laps-test.com/#/result/SFBW</loc>
+    <loc>https://lapstest.top/#/result/SFBW</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://laps-test.com/#/result/SFBA</loc>
+    <loc>https://lapstest.top/#/result/SFBA</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://laps-test.com/#/result/DNGW</loc>
+    <loc>https://lapstest.top/#/result/DNGW</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://laps-test.com/#/result/DNGA</loc>
+    <loc>https://lapstest.top/#/result/DNGA</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://laps-test.com/#/result/DNBW</loc>
+    <loc>https://lapstest.top/#/result/DNBW</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://laps-test.com/#/result/DNBA</loc>
+    <loc>https://lapstest.top/#/result/DNBA</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://laps-test.com/#/result/DFGW</loc>
+    <loc>https://lapstest.top/#/result/DFGW</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://laps-test.com/#/result/DFGA</loc>
+    <loc>https://lapstest.top/#/result/DFGA</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://laps-test.com/#/result/DFBW</loc>
+    <loc>https://lapstest.top/#/result/DFBW</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://laps-test.com/#/result/DFBA</loc>
+    <loc>https://lapstest.top/#/result/DFBA</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

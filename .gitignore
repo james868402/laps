@@ -31,3 +31,6 @@ ChatGPT对话记录.md
 
 # Deploy script (contains credentials)
 deploy-gitee.sh
+
+# Deploy artifacts
+laps-deploy.zip

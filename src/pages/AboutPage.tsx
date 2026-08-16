@@ -97,7 +97,7 @@ export default function AboutPage() {
         {/* Hero */}
         <div className="text-center mb-12 fade-in">
           <div className="flex justify-center mb-4">
-            <img src="/logo.png" alt="LAPS" className="w-16 h-16" />
+            <img src="./logo.png" alt="LAPS" className="w-16 h-16" />
           </div>
           <h1 className="section-heading mb-4">关于 LAPS</h1>
           <p className="section-subheading">
@@ -188,7 +188,7 @@ export default function AboutPage() {
           >
             开始测试
           </Link>
-          <p className="text-xs text-muted mt-3">20道题 · 约3分钟 · 结果永久有效</p>
+          <p className="text-xs text-muted mt-3">24道题 · 约5分钟 · 结果永久有效</p>
         </div>
       </div>
     </div>
